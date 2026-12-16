@@ -1,5 +1,5 @@
 # 根据图书类别ID查询图书数量
-from pythonProject.BookModel import Book
+from BookModel import Book
 import dbUtil
 
 """
@@ -14,7 +14,10 @@ def countByTypeId(typeId: int):
     try:
         con = dbUtil.getCon()
         cursor = con.cursor()
-        cursor.execute(f"select count(*) total from t_book where bookTypeId = {typeId}")
+        cursor.execute(
+            "select count(*) total from t_book where bookTypeId = %s",
+            (typeId,),
+        )
         return cursor.fetchone() #一条记录
     except Exception as e:
         con.rollback()
@@ -35,7 +38,12 @@ def add(book: Book):
         con = dbUtil.getCon()
         cursor = con.cursor()
         cursor.execute(
-            f"insert into t_book values (null,'{book.bookName}','{book.author}','{book.sex}','{book.price}','{book.bookTypeId}','{book.bookDesc}')")
+            "insert into t_book "
+            "(bookName, author, sex, price, bookTypeId, bookDesc) "
+            "values (%s, %s, %s, %s, %s, %s)",
+            (book.bookName, book.author, book.sex, book.price,
+             book.bookTypeId, book.bookDesc),
+        )
         # 执行cursor.fetchone游标会向后移动一行
         # 回受影响的行数，即插入操作影响的行数。
         return cursor.rowcount
@@ -54,15 +62,19 @@ def list(s_book: Book):
         con = dbUtil.getCon()
         cursor = con.cursor()
         #t 表的别名 id 选择的列名
-        sql =  "select t.id as id,bookName,author,bookTypeName,sex,price,bookDesc from t_book as t,t_booktype as ty where t.bookTypeId = ty.id"
-        if s_book != None:
+        sql = "select t.id as id,bookName,author,bookTypeName,sex,price,bookDesc from t_book as t,t_booktype as ty where t.bookTypeId = ty.id"
+        params = []
+        if s_book is not None:
             if s_book.bookName.strip() != '':
-                sql += " and t.bookName like '%" + s_book.bookName + "%' " #追加条件 %任意字符
+                sql += " and t.bookName like %s"
+                params.append("%" + s_book.bookName + "%")
             if s_book.author.strip() != '':
-                sql += " and t.author like '%" + s_book.author + "%' "
+                sql += " and t.author like %s"
+                params.append("%" + s_book.author + "%")
             if s_book.bookTypeId != -1:
-                sql += " and t.bookTypeId like '%" + str(s_book.bookTypeId) + "%' "
-        cursor.execute(sql)
+                sql += " and t.bookTypeId like %s"
+                params.append("%" + str(s_book.bookTypeId) + "%")
+        cursor.execute(sql, params)
         return cursor.fetchall() #取出所有剩余的行
     except Exception as e:
         con.rollback()
@@ -78,7 +90,11 @@ def update(book: Book):
         con = dbUtil.getCon()
         cursor = con.cursor()
         cursor.execute(
-            f"update t_book set bookName = '{book.bookName}',author = '{book.author}',sex = '{book.sex}',price = '{book.price}',bookTypeId = {book.bookTypeId},bookDesc = '{book.bookDesc}'where id = {book.id}")
+            "update t_book set bookName = %s, author = %s, sex = %s, "
+            "price = %s, bookTypeId = %s, bookDesc = %s where id = %s",
+            (book.bookName, book.author, book.sex, book.price,
+             book.bookTypeId, book.bookDesc, book.id),
+        )
         return cursor.rowcount
     except Exception as e:
         con.rollback()
@@ -93,7 +109,7 @@ def delete(id):
     try:
         con = dbUtil.getCon()
         cursor = con.cursor()
-        cursor.execute(f"delete from t_book where id = {id}")
+        cursor.execute("delete from t_book where id = %s", (id,))
         return cursor.rowcount
     except Exception as e:
         con.rollback()
@@ -101,5 +117,4 @@ def delete(id):
         return 0
     finally:
         dbUtil.closeCon(con)
-
 

@@ -10,8 +10,9 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 from PyQt6.QtWidgets import QApplication, QWidget, QMessageBox
 
 import main
-from pythonProject import userdao
-from pythonProject.UserModel import User
+import userdao
+from pathUtil import getIconPath
+from UserModel import User
 
 
 class Ui_Form(QWidget):
@@ -49,7 +50,7 @@ class Ui_Form(QWidget):
         self.loginBtn = QtWidgets.QPushButton(parent=Form)
         self.loginBtn.setGeometry(QtCore.QRect(80, 250, 75, 23))
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/register.png"), QtGui.QIcon.Mode.Normal,
+        icon.addPixmap(QtGui.QPixmap(getIconPath("register.png")), QtGui.QIcon.Mode.Normal,
                        QtGui.QIcon.State.Off)
         self.loginBtn.setIcon(icon)
         self.loginBtn.setObjectName("loginBtn")
@@ -64,8 +65,8 @@ class Ui_Form(QWidget):
         self.pushButton_2.clicked.connect(self.resetFrom)
 
         icon1 = QtGui.QIcon()
-        icon1.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/manage123.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon1.addPixmap(QtGui.QPixmap(getIconPath("manage123.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.pushButton_2.setIcon(icon1)
         self.pushButton_2.setObjectName("pushButton_2")
         self.label_3 = QtWidgets.QLabel(parent=Form)

@@ -1,5 +1,5 @@
 # 用户模块-数据访问对象
-from pythonProject.UserModel import User
+from UserModel import User
 import dbUtil
 
 # 记录当前用户
@@ -12,7 +12,10 @@ def login(user: User):
         con = dbUtil.getCon()
         cursor = con.cursor() #连接数据库并创建游标
         # 去数据库寻找数据 对应的用户名和密码
-        cursor.execute(f"select * from t_user where userName = '{user.userName}' and password = '{user.password}'")
+        cursor.execute(
+            "select * from t_user where userName = %s and password = %s",
+            (user.userName, user.password),
+        )
         # 执行cursor.fetchone游标会向后移动一行
         # 找到了的话返回一个元组,没找到返回None
         return cursor.fetchone()
@@ -31,7 +34,9 @@ def modifyPassword(user: User):
         con = dbUtil.getCon()
         cursor = con.cursor()
         cursor.execute(
-            f"update t_user set password = '{user.newpassword}' where userName = '{user.userName}'")
+            "update t_user set password = %s where userName = %s",
+            (user.newpassword, user.userName),
+        )
         return cursor.rowcount
     except Exception as e:
         con.rollback() # 回滚所有未提交的操作
@@ -39,5 +44,4 @@ def modifyPassword(user: User):
         return 0
     finally:
         dbUtil.closeCon(con)
-
 

@@ -11,6 +11,7 @@ from PyQt6.QtWidgets import QApplication, QWidget, QMessageBox
 
 import booktypedao, bookdao
 from BookModel import Book
+from pathUtil import getIconPath
 
 
 class Ui_Form(QWidget):
@@ -68,7 +69,7 @@ class Ui_Form(QWidget):
         self.addbtn = QtWidgets.QPushButton(parent=Form)
         self.addbtn.setGeometry(QtCore.QRect(60, 360, 75, 24))
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/addition.png"), QtGui.QIcon.Mode.Normal,
+        icon.addPixmap(QtGui.QPixmap(getIconPath("addition.png")), QtGui.QIcon.Mode.Normal,
                        QtGui.QIcon.State.Off)
         self.addbtn.setIcon(icon)
         self.addbtn.setObjectName("addbtn")
@@ -78,8 +79,8 @@ class Ui_Form(QWidget):
         self.resetbtn = QtWidgets.QPushButton(parent=Form)
         self.resetbtn.setGeometry(QtCore.QRect(210, 360, 75, 24))
         icon1 = QtGui.QIcon()
-        icon1.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/reset.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon1.addPixmap(QtGui.QPixmap(getIconPath("reset.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.resetbtn.setIcon(icon1)
         self.resetbtn.setObjectName("resetbtn")
 

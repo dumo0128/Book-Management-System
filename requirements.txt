@@ -1,0 +1,10 @@
+# 项目开发环境：Python 3.8
+
+# 界面框架（界面代码由 PyQt6 6.4.2 的 pyuic6 生成）
+PyQt6==6.4.2
+
+# MySQL driver
+PyMySQL==1.1.1
+
+# MySQL 8 的 caching_sha2_password 认证方式需要该依赖
+cryptography>=42.0.0

@@ -10,7 +10,13 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 from PyQt6.QtGui import QAction
 from PyQt6.QtWidgets import QMainWindow, QApplication, QLabel
 
-from pythonProject import userdao, bookAdd, booktypeadd, booktypemanager, bookmanage, modifyPassword
+import bookAdd
+import bookmanage
+import booktypeadd
+import booktypemanager
+import modifyPassword
+import userdao
+from pathUtil import getIconPath
 
 
 class Ui_MainWindow(QMainWindow):
@@ -24,14 +30,15 @@ class Ui_MainWindow(QMainWindow):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(800, 588)
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/book.png"), QtGui.QIcon.Mode.Normal,
+        icon.addPixmap(QtGui.QPixmap(getIconPath("book.png")), QtGui.QIcon.Mode.Normal,
                        QtGui.QIcon.State.Off)
         MainWindow.setWindowIcon(icon)
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
         self.centralwidget.setObjectName("centralwidget")
 
         # 设置背景图片 中央部件
-        self.centralwidget.setStyleSheet("border-image:url('D:/pythonProject/pythonProject/icon/666.png')")
+        backgroundPath = getIconPath("666.png")
+        self.centralwidget.setStyleSheet(f"border-image:url('{backgroundPath}')")
 
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
@@ -56,38 +63,38 @@ class Ui_MainWindow(QMainWindow):
         MainWindow.setStatusBar(self.statusbar)
         self.action = QtGui.QAction(parent=MainWindow)
         icon1 = QtGui.QIcon()
-        icon1.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/addition.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon1.addPixmap(QtGui.QPixmap(getIconPath("addition.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.action.setIcon(icon1)
         self.action.setObjectName("action")
         self.action_2 = QtGui.QAction(parent=MainWindow)
         icon2 = QtGui.QIcon()
-        icon2.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/manage.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon2.addPixmap(QtGui.QPixmap(getIconPath("manage.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.action_2.setIcon(icon2)
         self.action_2.setObjectName("action_2")
         self.action_3 = QtGui.QAction(parent=MainWindow)
         icon3 = QtGui.QIcon()
-        icon3.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/addition.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon3.addPixmap(QtGui.QPixmap(getIconPath("addition.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.action_3.setIcon(icon3)
         self.action_3.setObjectName("action_3")
         self.action_4 = QtGui.QAction(parent=MainWindow)
         icon4 = QtGui.QIcon()
-        icon4.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/manage.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon4.addPixmap(QtGui.QPixmap(getIconPath("manage.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.action_4.setIcon(icon4)
         self.action_4.setObjectName("action_4")
         self.action_5 = QtGui.QAction(parent=MainWindow)
         icon5 = QtGui.QIcon()
-        icon5.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/modify.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon5.addPixmap(QtGui.QPixmap(getIconPath("modify.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.action_5.setIcon(icon5)
         self.action_5.setObjectName("action_5")
         self.action_6 = QtGui.QAction(parent=MainWindow)
         icon6 = QtGui.QIcon()
-        icon6.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/exit.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon6.addPixmap(QtGui.QPixmap(getIconPath("exit.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.action_6.setIcon(icon6)
         self.action_6.setObjectName("action_6")
         self.action_8 = QtGui.QAction(parent=MainWindow)

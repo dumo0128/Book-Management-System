@@ -1,19 +1,48 @@
-# 数据库链接工具包
+"""数据库连接工具。"""
+
+import os
+from pathlib import Path
 
 from pymysql import Connection
 
-"""
-获取数据库数据链接
-"""
+BASE_DIR = Path(__file__).resolve().parent
+ENV_FILE = BASE_DIR / ".env"
+DB_CONFIG_KEYS = ("DB_HOST", "DB_PORT", "DB_USER", "DB_PASSWORD", "DB_NAME")
+
+
+def loadEnvFile(path: Path):
+    """用标准库读取 .env 文件到环境变量，已存在的环境变量不会被覆盖。"""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
+
+
+loadEnvFile(ENV_FILE)
+
 
 def getCon():
+    """获取数据库连接。"""
+    missing = [key for key in DB_CONFIG_KEYS if os.getenv(key) is None]
+    if missing:
+        raise RuntimeError(
+            "缺少数据库配置：" + ", ".join(missing)
+            + "。请复制项目根目录的 .env.example 为 .env 并填写。"
+        )
     con = Connection(
-        host="localhost", #主机名
-        port=3306, #端口
-        user="root", #账号
-        password="123456", #密码
-        database="db_book", #数据库
-        autocommit=True  # 自动提交
+        host=os.getenv("DB_HOST"),
+        port=int(os.getenv("DB_PORT")),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME"),
+        autocommit=True,  # 自动提交
     )
     return con
 

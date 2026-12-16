@@ -15,7 +15,6 @@ from PyQt6.QtWidgets import QWidget, QApplication, QLabel, QMessageBox
 
 import userdao
 import UserModel
-from pythonProject.userdao import currentUser
 
 
 

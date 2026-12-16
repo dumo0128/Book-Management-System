@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import QWidget, QApplication, QAbstractItemView, QSizePolic
 
 import booktypedao, bookdao
 from booktypemodel import BookType
+from pathUtil import getIconPath
 
 
 class Ui_Form(QWidget):
@@ -53,7 +54,7 @@ class Ui_Form(QWidget):
         self.searchbtn.clicked.connect(self.initTable)
 
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/search.png"), QtGui.QIcon.Mode.Normal,
+        icon.addPixmap(QtGui.QPixmap(getIconPath("search.png")), QtGui.QIcon.Mode.Normal,
                        QtGui.QIcon.State.Off)
         self.searchbtn.setIcon(icon)
         self.searchbtn.setObjectName("searchbtn")
@@ -90,15 +91,15 @@ class Ui_Form(QWidget):
         self.modifybtn.clicked.connect(self.update)
 
         icon1 = QtGui.QIcon()
-        icon1.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/modify.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon1.addPixmap(QtGui.QPixmap(getIconPath("modify.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.modifybtn.setIcon(icon1)
         self.modifybtn.setObjectName("modifybtn")
         self.delbtn = QtWidgets.QPushButton(parent=self.groupBox_2)
         self.delbtn.setGeometry(QtCore.QRect(200, 150, 75, 24))
         icon2 = QtGui.QIcon()
-        icon2.addPixmap(QtGui.QPixmap("D:/pythonProject/pythonProject/icon/exit.png"), QtGui.QIcon.Mode.Normal,
-                        QtGui.QIcon.State.Off)
+        icon2.addPixmap(QtGui.QPixmap(getIconPath("exit.png")), QtGui.QIcon.Mode.Normal,
+                       QtGui.QIcon.State.Off)
         self.delbtn.setIcon(icon2)
         self.delbtn.setObjectName("delbtn")
 
